@@ -7,9 +7,18 @@
     <img src="https://img.shields.io/badge/Platform-Linux%20Mint%20Cinnamon%2022.x%20(amd64)-87CF3E?style=for-the-badge&logo=linuxmint&logoColor=090A0D&labelColor=090A0D" alt="Linux Mint Cinnamon" />
     <img src="https://img.shields.io/badge/Runtime-JVM%2021%20%2F%20Compose%20Desktop-E8C882?style=for-the-badge&logo=kotlin&logoColor=090A0D&labelColor=090A0D" alt="Kotlin Compose Desktop" />
     <img src="https://img.shields.io/badge/Audio-InnerTubeX%20%2B%20PipeWire%20%2F%20PulseAudio-E8C882?style=for-the-badge&labelColor=090A0D" alt="InnerTubeX Audio" />
+    <a href="https://github.com/darwinsin822/Elegant/releases/download/v14.0.4/Elegant-v14.0.4.apk">
+      <img src="https://img.shields.io/badge/Descargar%20APK%20Android-v14.0.4%20(30.3%20MB)-E8C882?style=for-the-badge&logo=android&logoColor=090A0D&labelColor=090A0D" alt="Descargar Elegant v14.0.4 APK" />
+    </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/License-GPL--3.0-E8C882?style=for-the-badge&labelColor=090A0D" alt="GPL-3.0" />
     </a>
+  </p>
+
+  <p>
+    <a href="https://github.com/darwinsin822/Elegant/releases/download/v14.0.4/Elegant-v14.0.4.apk"><strong>⬇ Descarga directa · Elegant v14.0.4 APK (Android 7.0+ · ARM64 / ARMv7)</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/darwinsin822/Elegant/releases/latest"><strong>Ver releases de Android</strong></a>
   </p>
 </div>
 
