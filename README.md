@@ -16,7 +16,9 @@
   </p>
 
   <p>
-    <a href="https://github.com/darwinsin822/Elegant/releases/download/v14.0.4/Elegant-v14.0.4.apk"><strong>⬇ Descarga directa · Elegant v14.0.4 APK (Android 7.0+ · ARM64 / ARMv7)</strong></a>
+    <a href="https://github.com/darwinsin822/Elegant-Linux/releases/download/v14.0.4-linux/elegant_14.0.4_compacto_amd64.deb"><strong>⬇ Descarga directa Linux (.deb) · elegant_14.0.4_compacto_amd64.deb (149 MB)</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/darwinsin822/Elegant/releases/download/v14.0.4/Elegant-v14.0.4.apk"><strong>⬇ APK Android (v14.0.4 · 30.3 MB)</strong></a>
     &nbsp;·&nbsp;
     <a href="https://github.com/darwinsin822/Elegant/releases/latest"><strong>Ver releases de Android</strong></a>
   </p>
@@ -141,12 +143,12 @@ Disponible tanto en la **barra inferior (`Player.kt`)** como en **ReChord Now Pl
 
 | Artefacto | Tamaño | SHA-256 |
 | :--- | :--- | :--- |
-| `elegant_14.0.4_amd64.deb` | `149 MB` | `4f22d3340e66d7ce337c47c91093de8790bed6127e21b4a1fc8421b7f664fda7` |
-| `Elegant-x86_64.AppImage` | `161 MB` | `3252ba87d51d3d2fbf545e218e536dd793448111be95709e507ecfc4104538aa` |
+| [`elegant_14.0.4_compacto_amd64.deb`](https://github.com/darwinsin822/Elegant-Linux/releases/download/v14.0.4-linux/elegant_14.0.4_compacto_amd64.deb) | `149 MB` | `ca97209b4696ba37aed37342d5edebf4a8f047c47f96020f991f68a0e724bf12` |
+| `Elegant-x86_64.AppImage` (local) | `161 MB` | `3252ba87d51d3d2fbf545e218e536dd793448111be95709e507ecfc4104538aa` |
 
 ```bash
 # Opción 1 — Instalación en Linux Mint / Ubuntu / Debian (.deb)
-sudo dpkg -i elegant_14.0.4_amd64.deb
+sudo dpkg -i elegant_14.0.4_compacto_amd64.deb
 
 # Opción 2 — Ejecución portable (AppImage)
 chmod +x Elegant-x86_64.AppImage
