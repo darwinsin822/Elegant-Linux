@@ -1,129 +1,221 @@
 <div align="center">
-  <img src="assets/elegant-logo.png" alt="Elegant" width="136" height="136" />
-  <h1>Elegant</h1>
-  <p><strong>Reproductor musical audiófilo para Android en Negro Obsidiana &amp; Dorado Champán con estética Vinyl/Poster, Audio Pipeline en vivo y ReChord Audio Studio.</strong></p>
+  <img src="assets/elegant-logo.png" alt="Elegant Linux" width="136" height="136" />
+  <h1>Elegant for Linux</h1>
+  <p><strong>Reproductor musical audiófilo para Linux Mint Cinnamon (Kotlin Multiplatform / Compose Desktop JVM) con identidad Negro Obsidiana &amp; Dorado Champán, motor InnerTubeX, suite completa ReChord (Vinyl / Picture Disc / Poster), descargas offline y Audio Pipeline en vivo.</strong></p>
 
   <p>
-    <a href="https://github.com/darwinsin822/Elegant/releases/download/v14.0.5/Elegant-v14.0.5.apk">
-      <img src="https://img.shields.io/badge/Descargar%20APK-v14.0.5%20(30.3%20MB)-E8C882?style=for-the-badge&logo=android&logoColor=090A0D&labelColor=090A0D" alt="Descargar Elegant v14.0.5 APK" />
+    <img src="https://img.shields.io/badge/Platform-Linux%20Mint%20Cinnamon%2022.x%20(amd64)-87CF3E?style=for-the-badge&logo=linuxmint&logoColor=090A0D&labelColor=090A0D" alt="Linux Mint Cinnamon" />
+    <img src="https://img.shields.io/badge/Runtime-JVM%2021%20%2F%20Compose%20Desktop-E8C882?style=for-the-badge&logo=kotlin&logoColor=090A0D&labelColor=090A0D" alt="Kotlin Compose Desktop" />
+    <img src="https://img.shields.io/badge/Audio-InnerTubeX%20%2B%20PipeWire%20%2F%20PulseAudio-E8C882?style=for-the-badge&labelColor=090A0D" alt="InnerTubeX Audio" />
+    <a href="LICENSE">
+      <img src="https://img.shields.io/badge/License-GPL--3.0-E8C882?style=for-the-badge&labelColor=090A0D" alt="GPL-3.0" />
     </a>
-    <a href="https://github.com/darwinsin822/Elegant/releases/latest">
-      <img src="https://img.shields.io/github/v/release/darwinsin822/Elegant?style=for-the-badge&color=E8C882&labelColor=090A0D" alt="Último Release" />
-    </a>
-    <a href="https://github.com/darwinsin822/Elegant/blob/main/LICENSE">
-      <img src="https://img.shields.io/github/license/darwinsin822/Elegant?style=for-the-badge&labelColor=090A0D" alt="Licencia GPL-3.0" />
-    </a>
-  </p>
-
-  <p>
-    <a href="https://github.com/darwinsin822/Elegant/releases/download/v14.0.5/Elegant-v14.0.5.apk"><strong>⬇ Descarga directa · Elegant v14.0.5 APK (Android 7.0+ · ARM64 / ARMv7)</strong></a>
   </p>
 </div>
 
 ---
 
-## Capturas
+## Capturas en Linux Mint Cinnamon
 
-<div align="center">
-  <table>
-    <tr>
-      <td align="center">
-        <img src="assets/screenshots/elegant-home.jpg" alt="Elegant Inicio" width="260" />
-        <br />
-        <sub><strong>Inicio</strong> · Identidad Negro Obsidiana &amp; Dorado Champán con mini-player dinámico</sub>
-      </td>
-      <td align="center">
-        <img src="assets/screenshots/elegant-vinyl-player.jpg" alt="Elegant Reproductor Vinilo" width="260" />
-        <br />
-        <sub><strong>Reproductor Vinyl</strong> · Disco dorado giratorio, barra de continuidad y tinte por carátula</sub>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <img src="assets/screenshots/elegant-audio-studio.jpg" alt="Elegant Audio Studio" width="260" />
-        <br />
-        <sub><strong>Audio Studio</strong> · Ecualizador de 12 bandas, Preamp, Limitador y ReplayGain</sub>
-      </td>
-      <td align="center">
-        <img src="assets/screenshots/elegant-audio-pipeline.jpg" alt="Elegant Audio Pipeline" width="260" />
-        <br />
-        <sub><strong>Audio Pipeline</strong> · Fidelity Score en vivo y ruta de señal detallada</sub>
-      </td>
-    </tr>
-  </table>
-</div>
+### Modo Oscuro — Reproductor ReChord Vinyl & Pipeline en vivo
+![Elegant Linux — Modo Oscuro con ReChord Vinyl, ORIGINAL QUALITY, Audio Studio y bucle A-B](assets/screenshots/elegant-linux-dark-vinyl.jpg)
+
+### Modo Claro — Tocadiscos Vinyl Oro Metálico
+![Elegant Linux — Modo Claro con tocadiscos Vinyl dorado metálico, brazo mecánico y controles integrados](assets/screenshots/elegant-linux-light-vinyl.jpg)
+
+### Ajustes de Apariencia — Tema, Matugen y Colores Dinámicos
+![Elegant Linux — Panel de Ajustes de Apariencia con selección de tema, Matugen colors y colores de portada](assets/screenshots/elegant-linux-settings.jpg)
 
 ---
 
-## Descarga
+## Arquitectura del Sistema (Kotlin Multiplatform)
 
-- **[Descargar Elegant v14.0.5 APK](https://github.com/darwinsin822/Elegant/releases/download/v14.0.5/Elegant-v14.0.5.apk)** (`30.3 MB` · `Android 7.0+` · `ARM64 / ARMv7`)
-- **Página de Releases:** [github.com/darwinsin822/Elegant/releases/latest](https://github.com/darwinsin822/Elegant/releases/latest)
-- **Paquete:** `com.elegant.music` (`versionCode 159`)
-- **SHA-256:** `bf3136652adf8befc4a790cff5905c58c3049dfdf36bd2a7b91617aac5613403`
+**Elegant for Linux** reutiliza directamente el núcleo **KMP (`:shared`)** de [Elegant (Android)](https://github.com/darwinsin822/Elegant) y el host nativo de escritorio **Compose Desktop JVM (`:desktopApp`)** sin duplicar lógica de streaming, base de datos, cola de reproducción ni DSP/UI de ReChord.
+
+```mermaid
+flowchart TB
+    subgraph UI["Capa de Presentación — Compose Desktop (JVM 21)"]
+        HOME["Home / Biblioteca / Historial / Estadísticas"]
+        BAR["Player Bar (ReChord + Download + Controles)"]
+        FULL["FullscreenPlayerView (#090A0D)"]
+        HOST["DesktopElegantPlayerHost.kt"]
+        SKIN["ElegantNowPlayingScreen (Vinyl / Picture Disc / Poster)"]
+        STUDIO["ReChordAudioStudioDialog (10 funciones)"]
+        PIPE["AudioPipelineDialog (Fidelity Score 0–100)"]
+    end
+
+    subgraph CORE["Núcleo Compartido KMP (:shared)"]
+        ITX["InnerTubeX Streaming & Extraction"]
+        LYRICS["LyricsState (sync 100 ms / WordTimestamp)"]
+        DB["Room / SQLite Local Database"]
+        BRIDGE["ElegantPlayerBridge.kt (buildElegantPipelineInfo)"]
+    end
+
+    subgraph DESKTOP["Servicios Linux Mint Cinnamon (:desktopApp)"]
+        DL["DownloadManager (InnerTubeX Offline)"]
+        AUDIO["Detect: PipeWire / PulseAudio / ALSA"]
+        X11["WM_CLASS=Elegant + .desktop + Tray/MPRIS"]
+        PKG["Empaquetado: .deb (jpackage) + AppImage (zstd)"]
+    end
+
+    BAR -->|"enterExpanded()"| FULL
+    BAR -->|"download(track)"| DL
+    FULL --> HOST
+    HOST --> SKIN
+    SKIN --> STUDIO
+    SKIN --> PIPE
+    HOST --> BRIDGE
+    HOST --> LYRICS
+    HOST --> AUDIO
+    HOST --> DL
+    ITX --> DL
+    ITX --> DB
+```
+
+### Módulos Gradle (`settings.gradle.kts`)
+
+| Módulo | Rol técnico |
+| :--- | :--- |
+| `:shared` | Núcleo KMP: cliente **InnerTubeX**, base de datos, cola, radio, letras sincronizadas, y el paquete `com.metrolist.shared.ui.player.rechord`. |
+| `:desktopApp` | Aplicación **Compose Desktop (JVM)** para Linux (`packageName = "Elegant"`, `vendor = "DarwinSin"`, `WM_CLASS = "Elegant"`), MPRIS, Discord RPC, *Listen Together*, backup/restore y `DownloadManager`. |
+| `:androidApp` | Módulo Android original (preservado con **cero regresiones**). |
+| `:listenTogetherProto` | Definiciones Protocol Buffers para sesiones sincronizadas *Listen Together*. |
+| `:opusDecoder` | Decodificador nativo Opus (`libopus`). |
 
 ---
 
-## Características principales
+## Características técnicas implementadas
 
-- **Identidad Negro Obsidiana & Dorado Champán:** paleta propia (`#090A0D` / `#E8C882`) en toda la app, splash screen y nuevo logo adaptativo/monocromático.
-- **Skins Vinyl, Picture Disc y Poster:** reproducción envolvente con vinilo giratorio, brazo metálico animado, fondo dinámico por carátula y póster curvo con letras sincronizadas.
-- **ReChord Audio Studio (10 funciones integradas):**
-  1. **Vinyl Studio** (RPM `33⅓` / `45` / `78`, tamaño de etiqueta, intensidad de surcos y reflejo especular).
-  2. **Scratch / Pitch Scrubbing** táctil sobre el disco giratorio.
-  3. **Audio Path Banner** en tiempo real (`BIT-PERFECT` / `HI-RES DIRECT` / `ORIGINAL QUALITY` / `ANDROID MIXER`).
-  4. **Ecualizador gráfico de 12 bandas** con Preamp, Limitador suave y 8 presets audiófilos.
+### 1. Suite ReChord en Escritorio (`DesktopElegantPlayerHost.kt`)
+Enlaza `ElegantNowPlayingScreen` en `commonMain` directamente a `PlayerState`, `LyricsState`, `PlayerState.queue` y `DownloadManager` con sincronización cada **100 ms** en reproducción (`450 ms` en pausa):
+- **Skins intercambiables:** `DEFAULT`, `VINYL` (activo por defecto en acabado **Oro Metálico**), `PICTURE_DISC` y `POSTER` curvo con letras sincronizadas palabra por palabra (`WordTimestamp`).
+- **10 funciones de ReChord Audio Studio (`ReChordAudioStudioDialog`):**
+  1. **Vinyl Studio:** RPM (`33⅓` / `45` / `78`), tamaño de etiqueta, intensidad de surcos y reflejo especular.
+  2. **Scratch / Pitch Scrubbing:** interacción directa sobre el disco giratorio.
+  3. **Audio Path Banner:** detección en tiempo real (`BIT-PERFECT` / `HI-RES DIRECT` / `ORIGINAL QUALITY`).
+  4. **Ecualizador gráfico de 12 bandas** con *Preamp*, *Limitador suave* y 8 presets audiófilos.
   5. **ReplayGain & Normalización** (*Off*, *Track*, *Album*, *Smart Auto*).
   6. **Memoria de volumen por salida / DAC** con límite seguro (*Safe Cap %*).
-  7. **Monitor de buffer look-ahead de 3 pistas** y estado *Gapless*.
+  7. **Monitor de buffer look-ahead** (pista activa + siguiente pista en cola) y estado *Gapless*.
   8. **Lead-In Silence configurable** (`0–500 ms`) y *Sample-Rate Switching*.
-  9. **Modo horizontal (Landscape)** dedicado para Vinyl y Poster.
-  10. **Bucle A-B interactivo** con marcadores en la barra de progreso y **temporizador de sesión (Fade-Out)**.
-- **Audio Pipeline & Fidelity Score:** visualización en vivo de la ruta de señal (`TRACK INFO` → `DECODER` → `RESAMPLER` → `OUTPUT`).
-- **Optimizado para Android real:** binarios ARM64/ARMv7 únicamente, R8, WebP adaptativos (`-17.4%` de peso frente al build inicial).
-- **Streaming, descargas offline, radio en vivo y música local** en una sola app sin anuncios, con selector de tono del vinilo (Negro Mate o Color de Carátula), editor manual de letras estilo Musicolet y gestión avanzada de carpetas locales con submenú (`⋮`).
+  9. **Modo horizontal (Landscape)** y vista en panel lateral dentro del shell de escritorio.
+  10. **Bucle A-B interactivo** con limpieza automática al cambiar de pista (`LaunchedEffect(currentTrack?.id)`) preservando EQ/Vinilo/DAC, más temporizador de sesión (*Fade-Out*).
+
+### 2. Audio Pipeline adaptado a Linux (`ElegantPlayerBridge.kt`)
+`buildElegantPipelineInfo` fue parametrizado de forma **100% retrocompatible** con Android (defaults `"Android"`, `"c2.android"`, `"This phone"`). En Linux detecta el subsistema de audio activo inspeccionando `XDG_RUNTIME_DIR/pipewire-0` y `PULSE_SERVER` / `XDG_RUNTIME_DIR/pulse/native`:
+- **PipeWire (Linux Mint)** / **PulseAudio (Linux Mint)** / **ALSA / Linux Audio**
+- Decodificadores reportados: `ffmpeg.linux.{aac,flac,opus}.decoder`
+- Rutas diferenciadas para **Radio en vivo (Radio-Browser)**, **Local Storage (FLAC)** y **YouTube Music (InnerTubeX OPUS)**.
+
+### 3. Botón de descarga offline InnerTubeX
+Disponible tanto en la **barra inferior (`Player.kt`)** como en **ReChord Now Playing (`ElegantNowPlayingScreen.kt`)** (vertical y horizontal):
+- Filtra automáticamente streams no descargables (`!isLiveStream && !isLocal && !isUnavailable`).
+- Previene doble clic mientras está en progreso o ya descargada (`enabled = !isTrackDownloaded && !isTrackDownloading`).
+- Retroalimentación visual por estado:
+  - `NOT_DOWNLOADED` → Dorado Champán (`#E8C882`)
+  - `QUEUED` / `DOWNLOADING` → Dorado atenuado (`45%`)
+  - `DOWNLOADED` → Check verde (`#69F0AE`)
+  - `FAILED` → Rojo coral (`#FF6B6B`, reintentable)
+
+### 4. Identidad Visual Negro Obsidiana & Dorado Champán
+- Base de fondo unificada en `FullscreenPlayer.kt` (`#090A0D`).
+- `Theme.kt` desactiva el override de `MatugenColors` cuando `brandTheme == BrandTheme.METRO` y fija `seedColor = #E8C882` (eliminando fugas de cian).
+- En la configuración de **Apariencia** (ver captura superior) el usuario puede alternar tema oscuro/claro, `Matugen colors` y tintado dinámico por carátula.
+
+### 5. Integración nativa con Linux Mint Cinnamon
+- Identidad de ventana X11 (`awt.app.id = "Elegant"` y `XToolkit.awtAppClassName = "Elegant"` en `Main.kt`).
+- `desktopApp/build.gradle.kts`: `shortcut = true`, `menuGroup = "AudioVideo"`, `appCategory = "AudioVideo"`.
+- Lanzador XDG en [`packaging/linux/elegant.desktop`](packaging/linux/elegant.desktop) (`Exec=/opt/elegant/bin/Elegant %U`, `StartupWMClass=Elegant`, `Icon=elegant`, `Categories=AudioVideo;Audio;Player;`).
+
+---
+
+## Instalación y Artefactos Verificados
+
+### Paquetes compilados (`v14.0.4`, `amd64`)
+
+| Artefacto | Tamaño | SHA-256 |
+| :--- | :--- | :--- |
+| `elegant_14.0.4_amd64.deb` | `149 MB` | `4f22d3340e66d7ce337c47c91093de8790bed6127e21b4a1fc8421b7f664fda7` |
+| `Elegant-x86_64.AppImage` | `161 MB` | `3252ba87d51d3d2fbf545e218e536dd793448111be95709e507ecfc4104538aa` |
+
+```bash
+# Opción 1 — Instalación en Linux Mint / Ubuntu / Debian (.deb)
+sudo dpkg -i elegant_14.0.4_amd64.deb
+
+# Opción 2 — Ejecución portable (AppImage)
+chmod +x Elegant-x86_64.AppImage
+./Elegant-x86_64.AppImage
+```
+
+> **Nota de integración Cinnamon:** Si el ícono no aparece tras instalar una versión previa del `.deb`, copia el lanzador XDG:
+> ```bash
+> mkdir -p ~/.local/share/applications ~/.local/share/icons/hicolor/512x512/apps
+> cp packaging/linux/elegant.desktop ~/.local/share/applications/elegant.desktop
+> cp assets/elegant-logo.png ~/.local/share/icons/hicolor/512x512/apps/elegant.png
+> update-desktop-database ~/.local/share/applications
+> ```
 
 ---
 
 ## Compilación desde el código fuente
 
-Requiere JDK 21/25, Android SDK 37.1, NDK r30 y CMake 4.1.2:
+### Requisitos
+- **OS:** Linux x86_64 (probado en **Linux Mint 22.3 Zena / X-Cinnamon**)
+- **JDK:** OpenJDK 21+
+- **Librerías multimedia del sistema:** `libmpv2`, `gstreamer1.0-plugins-{base,good,bad,ugly}`, `libwebkit2gtk-4.1-0`, `libayatana-appindicator3-1`, `libxapp1`
+- **RAM recomendada:** ≥ 8 GiB (el compilador Kotlin K2 sobre `:shared` requiere `-Xmx3072m`)
+
+### Compilar y empaquetar (`.deb` + `AppImage`)
 
 ```bash
-git submodule update --init --recursive
-./gradlew :androidApp:assembleRelease --no-daemon --max-workers=1
+# Compilar Kotlin Desktop JVM (presupuesto de memoria seguro)
+./gradlew :desktopApp:compileKotlinJvm \
+  --no-daemon --max-workers=1 \
+  -Dorg.gradle.jvmargs="-Xmx3072m -XX:MaxMetaspaceSize=768m" \
+  -Dkotlin.daemon.jvmargs="-Xmx3072m"
+
+# Generar paquete instalable .deb
+./gradlew :desktopApp:packageDeb -Pmetrolist.debug=false \
+  --no-daemon --max-workers=1 \
+  -Dorg.gradle.jvmargs="-Xmx3072m -XX:MaxMetaspaceSize=768m" \
+  -Dkotlin.daemon.jvmargs="-Xmx3072m"
+
+# Empaquetado dual (.deb + AppImage con verificación SHA-256 de appimagetool)
+./scripts/build_elegant_linux.sh
 ```
 
 ---
 
-## Créditos y atribución
+## Auditoría de Calidad, Seguridad y Endurecimiento
 
-Elegant es un trabajo derivado que integra y adapta componentes de los siguientes proyectos de código abierto bajo licencia **GNU GPL-3.0** (véase [NOTICE](NOTICE) para el detalle completo):
-
-| Proyecto | Autor / Titular | URL | Licencia | Qué se reutilizó | Qué se modificó |
-| --- | --- | --- | --- | --- | --- |
-| **MetroSpot** | DarwinSin (Darwin Pinargote Franco) | [github.com/darwinsin822/MetroSpot](https://github.com/darwinsin822/MetroSpot) | GPL-3.0 | Base de streaming InnerTubeX, descargas offline multi-motor, radio en vivo (Radio-Browser), música local, letras sincronizadas y arquitectura KMP | Rebrand completo a `com.elegant.music`, paleta Negro Obsidiana & Dorado Champán, integración de `ElegantPlayerHost` y optimización ARM64/WebP |
-| **Metrolist** | Metrolist Project y colaboradores | [github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist) | GPL-3.0 | Arquitectura Kotlin Multiplatform / Compose, base de datos, cola de reproducción y cliente YouTube Music (base de MetroSpot) | Integración de skins alternativos en `PlayerScreen.kt` y tema visual propio de Elegant |
-| **InnerTune** | Zion Huang (`@z-huang`) y colaboradores | [github.com/z-huang/InnerTune](https://github.com/z-huang/InnerTune) | GPL-3.0 | Antecesor directo en la cadena de derivación de Metrolist (estructura de cliente YouTube Music y núcleo InnerTube) | Heredado a través de Metrolist / MetroSpot con nueva capa de presentación y estudio de audio |
-| **ReChord** | Marlon (`@dabestakoh`) y colaboradores | [github.com/dabestakoh/ReChord](https://github.com/dabestakoh/ReChord) | GPL-3.0 | Concepto visual e interfaz de reproductor Vinyl, Picture Disc, Poster, Audio Path Banner, Audio Pipeline y funciones audiófilas | Reimplementado en Compose Multiplatform dentro del árbol de MetroSpot + integración en `ReChordAudioStudioDialog` |
-| **BitChord** | Kushagra Singh (`@kushagrasinghx`) y colaboradores | [github.com/kushagrasinghx/BitChord](https://github.com/kushagrasinghx/BitChord) | GPL-3.0 | Fundación técnica upstream de ReChord para arquitectura de reproducción y flujos base | Referenciado en la cadena de derivación de los módulos visuales y de audio de ReChord |
-| **Mochy Music** | `@realidkroo` | [github.com/realidkroo/Mochy-Music](https://github.com/realidkroo/Mochy-Music) | GPL-3.0 | Concepto visual original de los skins *Vinyl* y *Poster* curvo con letras expresivas | Adaptado a la paleta dinámica por carátula y Dorado Champán de Elegant |
-| **Auris** | `@OreoMuncher45` | [github.com/OreoMuncher45/Auris](https://github.com/OreoMuncher45/Auris) | GPL-3.0 | Concepto e interfaz de *Audio Fidelity UI* y medidor *Fidelity Score* (0–100) | Integrado en `AudioPipelineDialog.kt` con pulso luminoso en tiempo real y detección de origen (Local / InnerTubeX / Radio) |
+El port fue verificado mediante el ciclo **Atenea 2.0 (PERA + `.specify/`)**, el **Escuadrón Tortugas Ninja** y **APolo**:
+- **Verificación de regresiones (Maestro Splinter):** *Aprobado* — cero modificaciones en `:androidApp`, cero credenciales/secretos en el repositorio, y `buildElegantPipelineInfo` / `ElegantNowPlayingScreen` 100% retrocompatibles.
+- **Hardening UI/UX y QA (Leonardo + Raphael + APolo):**
+  - Eliminación de import sin uso (`MatugenColors`) en `Theme.kt`.
+  - Unificación de fondo `#090A0D` en `FullscreenPlayer.kt`.
+  - Separación de controles (`Spacer(4.dp)`), filtro `!isLocal && !isUnavailable && !isLiveStream`, prevención de doble clic y estados visuales `QUEUED`/`DOWNLOADING`/`DOWNLOADED`/`FAILED`.
+  - Reseteo automático del bucle A-B al cambiar `currentTrack?.id` y guarda `durationMs > 0L` en `automixStatus`.
+- **Seguridad en empaquetado (`scripts/build_elegant_linux.sh`):** limpieza determinista de `AppDir`, comprobación de existencia antes de `find` bajo `set -euo pipefail`, y verificación SHA-256 de `appimagetool`.
 
 ---
 
-## Cambios respecto de los proyectos originales
+## Créditos y Atribución Completa (GNU GPL-3.0)
 
-A partir del linaje de **MetroSpot / Metrolist / InnerTune** y los conceptos de **ReChord / BitChord / Mochy Music / Auris**, **Elegant** introduce las siguientes modificaciones propias documentadas en [CHANGELOG.md](CHANGELOG.md):
+**Elegant for Linux** es un trabajo derivado que integra y adapta componentes de los siguientes proyectos de código abierto bajo licencia **GNU GPL-3.0** (véase [NOTICE](NOTICE) y [CHANGELOG.md](CHANGELOG.md) para el detalle completo conforme a las secciones 4 y 5 de GPL-3.0):
 
-- **Identidad y empaquetado propios:** paquete `com.elegant.music`, esquema visual *Negro Obsidiana & Dorado Champán* (`#090A0D` / `#E8C882`), logotipo adaptativo/monocromático y splash screen propio.
-- **Reproductor unificado (`ElegantNowPlayingScreen`):** skins intercambiables (`VINYL`, `PICTURE_DISC`, `POSTER`, `DEFAULT`), brazo metálico animado por física de resorte, extracción dinámica de paleta por carátula y sincronización palabra por palabra (`WordTimestamp`).
-- **Audio Path Banner & Fidelity Score (`AudioPipelineDialog`):** visualización en vivo de la ruta de señal (`TRACK INFO` → `DECODER` → `RESAMPLER` → `OUTPUT`) adaptada al motor de MetroSpot.
-- **ReChord Audio Studio (`ReChordAudioStudioDialog`):** panel unificado de 10 controles (Vinyl Studio, Scratch/Pitch Scrubbing, EQ de 12 bandas con Preamp y Limitador, ReplayGain, memoria de volumen por DAC, buffer look-ahead/Gapless, Lead-In Silence, modo horizontal y bucle A-B con Fade-Out).
-- **Optimización Android (ARM64/ARMv7, R8 y WebP):** reducción del APK a `30.3 MB` eliminando ABIs innecesarias y optimizando recursos gráficos.
+| Proyecto | Autor / Titular | Repositorio | Licencia | Qué se reutilizó | Qué se modificó en Elegant for Linux |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Elegant (Android)** | DarwinSin (Darwin Pinargote Franco) | [github.com/darwinsin822/Elegant](https://github.com/darwinsin822/Elegant) | GPL-3.0 | Identidad Negro Obsidiana & Dorado Champán, `assets/elegant-logo.png`, módulo KMP `shared/.../rechord/` y 10 funciones de Audio Studio | Portado y conectado a `:desktopApp` (Linux Mint Cinnamon) mediante `DesktopElegantPlayerHost.kt`, Pipeline Linux, botón de descarga y empaquetado `.deb`/`AppImage` |
+| **MetroSpot** | DarwinSin (Darwin Pinargote Franco) | [github.com/darwinsin822/MetroSpot](https://github.com/darwinsin822/MetroSpot) | GPL-3.0 | Base de streaming InnerTubeX, motor offline multi-motor, radio en vivo (Radio-Browser), música local, letras sincronizadas y KMP | Base directa de `Elegant` adaptada al host de escritorio JVM |
+| **Metrolist** | Metrolist Project y colaboradores | [github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist) | GPL-3.0 | Arquitectura Kotlin Multiplatform / Compose Desktop (`:desktopApp`), base de datos, cola de reproducción, MPRIS, Discord RPC y *Listen Together* | Rebrand a `Elegant`, integración de ReChord en `FullscreenPlayer.kt` / `Player.kt` y tema visual propio |
+| **InnerTune** | Zion Huang (`@z-huang`) y colaboradores | [github.com/z-huang/InnerTune](https://github.com/z-huang/InnerTune) | GPL-3.0 | Antecesor directo en la cadena de derivación de Metrolist (estructura cliente YouTube Music y núcleo InnerTube) | Heredado a través de Metrolist / MetroSpot / Elegant |
+| **ReChord** | Marlon (`@dabestakoh`) y colaboradores | [github.com/dabestakoh/ReChord](https://github.com/dabestakoh/ReChord) | GPL-3.0 | Concepto visual e interfaz de reproductor *Vinyl*, *Picture Disc*, *Poster*, Audio Path Banner, Audio Pipeline y funciones audiófilas | Reimplementado en Compose Multiplatform en `shared/.../rechord/` y conectado a `PlayerState` / `LyricsState` en Linux |
+| **BitChord** | Kushagra Singh (`@kushagrasinghx`) y colaboradores | [github.com/kushagrasinghx/BitChord](https://github.com/kushagrasinghx/BitChord) | GPL-3.0 | Fundación técnica upstream de ReChord para flujos de reproducción, letras y audio | Referenciado en la cadena de derivación |
+| **Mochy Music** | `@realidkroo` | [github.com/realidkroo/Mochy-Music](https://github.com/realidkroo/Mochy-Music) | GPL-3.0 | Concepto visual original de los skins *Vinyl* y *Poster* curvo con letras expresivas | Adaptado a la paleta de Elegant en escritorio |
+| **Auris** | `@OreoMuncher45` | [github.com/OreoMuncher45/Auris](https://github.com/OreoMuncher45/Auris) | GPL-3.0 | Concepto e interfaz de *Audio Fidelity UI* y medidor *Fidelity Score* (0–100) | Integrado en `AudioPipelineDialog.kt` con detección `PipeWire / PulseAudio / ALSA` |
 
 ---
 
 ## Licencia
 
-**Elegant** se distribuye como software libre bajo la licencia **[GNU General Public License v3.0 (GPL-3.0)](LICENSE)**. El código fuente completo y correspondiente de esta aplicación está disponible públicamente en este repositorio (`https://github.com/darwinsin822/Elegant`), manteniendo intactos los avisos de copyright y licencia de todos los proyectos derivados (véase [NOTICE](NOTICE) y [CHANGELOG.md](CHANGELOG.md)).
+**Elegant for Linux** se distribuye como software libre bajo la licencia **[GNU General Public License v3.0 (GPL-3.0)](LICENSE)**. El código fuente completo y correspondiente está disponible en este repositorio, preservando todos los avisos de copyright y atribución de sus proyectos de origen.

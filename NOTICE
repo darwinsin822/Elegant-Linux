@@ -2,13 +2,15 @@
 NOTICE — Elegant (Android Music Player)
 ================================================================================
 
-Proyecto:            Elegant
+Proyecto:            Elegant / Elegant for Linux
 Versión:             14.0.4 (versionCode 158)
 Paquete Android:     com.elegant.music
+Paquete Linux:       elegant (amd64 · .deb / AppImage · Linux Mint Cinnamon)
 Titular actual:      DarwinSin (Darwin Pinargote Franco)
-Repositorio:         https://github.com/darwinsin822/Elegant
+Repositorios:        https://github.com/darwinsin822/Elegant
+                     https://github.com/darwinsin822/Elegant-Linux
 Licencia:            GNU General Public License v3.0 (GPL-3.0)
-Última actualización: 2026-12-17
+Última actualización: 2026-12-20
 
 --------------------------------------------------------------------------------
 DECLARACIÓN DE TRABAJO DERIVADO Y LICENCIA
