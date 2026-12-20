@@ -17,9 +17,6 @@
 
 ## Capturas en Linux Mint Cinnamon
 
-### Modo Oscuro — Reproductor ReChord Vinyl & Pipeline en vivo
-![Elegant Linux — Modo Oscuro con ReChord Vinyl, ORIGINAL QUALITY, Audio Studio y bucle A-B](assets/screenshots/elegant-linux-dark-vinyl.jpg)
-
 ### Modo Claro — Tocadiscos Vinyl Oro Metálico
 ![Elegant Linux — Modo Claro con tocadiscos Vinyl dorado metálico, brazo mecánico y controles integrados](assets/screenshots/elegant-linux-light-vinyl.jpg)
 
